@@ -1,0 +1,153 @@
+---
+import { nav, contact } from '../data/site.js';
+const { current = '' } = Astro.props;
+---
+<header class="top" data-top>
+  <div class="top-in wrap">
+    <a href="/" class="brand" aria-label="Byggmester Evensen – til forsiden">
+      <img src="/assets/logo/bme-logo.jpg" alt="Byggmester Evensen AS – Nytt liv i samme bolig" width="1200" height="345" />
+    </a>
+
+    <nav class="nav" aria-label="Hovedmeny">
+      <ul class="nav-list" data-nav>
+        {nav.map((item) => (
+          <li>
+            {item.href
+              ? <a class="nav-link" href={item.href} aria-current={current === item.label ? 'page' : undefined}><span>{item.label}</span></a>
+              : <a class="nav-link is-empty" aria-disabled="true"><span>{item.label}</span></a>}
+          </li>
+        ))}
+        <span class="nav-ind" aria-hidden="true"></span>
+      </ul>
+      <a class="btn btn-sm nav-cta" href="/#kontakt">Be om befaring <span class="arr">→</span></a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="mobilmeny" data-toggle>
+        <span class="burger" aria-hidden="true"><i></i><i></i></span>
+        <span class="nav-toggle-txt">Meny</span>
+      </button>
+    </nav>
+  </div>
+
+  <div class="mnav" id="mobilmeny" data-mnav>
+    <div class="mnav-in wrap">
+      <ul>
+        {nav.map((item, i) => (
+          <li style={`--i:${i}`}>
+            {item.href
+              ? <a href={item.href} aria-current={current === item.label ? 'page' : undefined}><em>0{i + 1}</em>{item.label}</a>
+              : <a class="is-empty" aria-disabled="true"><em>0{i + 1}</em>{item.label}</a>}
+          </li>
+        ))}
+      </ul>
+      <div class="mnav-foot">
+        <a class="btn" href="/#kontakt" data-close>Be om befaring <span class="arr">→</span></a>
+        <a class="mnav-phone" href={contact.phoneHref}>{contact.phone}</a>
+        <span>{contact.email}</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .top { position: sticky; top: 0; z-index: 100; background: var(--green); padding-top: env(safe-area-inset-top, 0px);
+    transition: transform .45s var(--ease), box-shadow .3s; }
+  .top.is-hidden { transform: translateY(-100%); }
+  .top.is-scrolled { box-shadow: 0 10px 30px -18px rgba(14, 31, 20, .6); }
+  .top-in { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: var(--header-h); transition: height .35s var(--ease); }
+  .top.is-scrolled .top-in { height: 64px; }
+  .brand { flex: none; display: block; }
+  .brand img { height: 54px; width: auto; transition: height .35s var(--ease); }
+  .top.is-scrolled .brand img { height: 46px; }
+
+  .nav { display: flex; align-items: center; gap: 18px; }
+  .nav-list { position: relative; list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 2px; }
+  .nav-link { position: relative; display: block; padding: 10px 12px; color: var(--gold-lt); text-decoration: none; font-weight: 600; font-size: .98rem; cursor: pointer; overflow: hidden; }
+  .nav-link span { display: block; transition: transform .4s var(--ease); }
+  /* Rullende tekst ved hover: teksten glir opp og kommer inn igjen nedenfra */
+  .nav-link::after { content: attr(data-label); position: absolute; left: 12px; top: 10px; color: var(--white); transform: translateY(calc(100% + 12px)); transition: transform .4s var(--ease); }
+  .nav-link:hover span, .nav-link:focus-visible span { transform: translateY(calc(-100% - 12px)); }
+  .nav-link:hover::after, .nav-link:focus-visible::after { transform: none; }
+  .nav-link[aria-current='page'] { color: var(--white); }
+  .nav-link.is-empty { cursor: default; }
+  .nav-ind { position: absolute; left: 0; bottom: 2px; height: 3px; width: 0; background: var(--gold); opacity: 0; pointer-events: none;
+    transition: transform .45s var(--ease), width .45s var(--ease), opacity .25s; }
+  .nav-cta { --bg: var(--gold); --bg-h: var(--ink); }
+  .nav-toggle { display: none; align-items: center; gap: 10px; background: transparent; border: 0; color: var(--gold-lt); font-weight: 700; cursor: pointer; padding: 10px 4px; min-height: 44px; }
+  .burger { position: relative; width: 26px; height: 14px; display: block; }
+  .burger i { position: absolute; left: 0; right: 0; height: 2.5px; background: currentColor; transition: transform .4s var(--ease), top .4s var(--ease); }
+  .burger i:first-child { top: 0; } .burger i:last-child { top: 11px; }
+  .nav-toggle[aria-expanded='true'] .burger i:first-child { top: 6px; transform: rotate(45deg); }
+  .nav-toggle[aria-expanded='true'] .burger i:last-child { top: 6px; transform: rotate(-45deg); }
+
+  /* Mobilmeny */
+  .mnav { position: fixed; inset: 0; top: calc(var(--header-h) + env(safe-area-inset-top, 0px)); background: var(--green); z-index: 99; overflow-y: auto;
+    clip-path: inset(0 0 100% 0); visibility: hidden; transition: clip-path .6s var(--ease), visibility 0s .6s; }
+  .mnav.open { clip-path: inset(0 0 0 0); visibility: visible; transition: clip-path .6s var(--ease); }
+  .mnav-in { padding-block: 24px 40px; display: flex; flex-direction: column; min-height: 100%; justify-content: space-between; gap: 32px; }
+  .mnav ul { list-style: none; margin: 0; padding: 0; }
+  .mnav li { border-bottom: 1px solid rgba(252, 218, 141, .25); opacity: 0; transform: translateY(20px); transition: opacity .5s var(--ease), transform .5s var(--ease); }
+  .mnav.open li { opacity: 1; transform: none; transition-delay: calc(.12s + var(--i) * .05s); }
+  .mnav li a { display: flex; align-items: baseline; gap: 14px; padding: 14px 0; font: 800 clamp(1.8rem, 7vw, 2.6rem)/1.05 var(--head); letter-spacing: -0.02em; color: var(--gold-lt); text-decoration: none; }
+  .mnav li a em { font: 600 .8rem var(--body); font-style: normal; color: var(--gold); }
+  .mnav li a[aria-current='page'] { color: var(--white); }
+  .mnav-foot { display: flex; flex-direction: column; gap: 12px; color: var(--gold-lt); align-items: flex-start; }
+  .mnav-phone { font: 800 1.8rem/1 var(--head); color: var(--white); text-decoration: none; }
+
+  @media (max-width: 1120px) {
+    .nav-list { display: none; }
+    .nav-toggle { display: inline-flex; }
+  }
+  @media (max-width: 560px) {
+    :root { --header-h: 64px; }
+    .brand img, .top.is-scrolled .brand img { height: 40px; }
+    .top.is-scrolled .top-in { height: var(--header-h); }
+    .nav-cta { display: none; }
+  }
+</style>
+
+<script>
+  const top = document.querySelector('[data-top]');
+  const list = document.querySelector('[data-nav]');
+  const ind = document.querySelector('.nav-ind');
+  const toggle = document.querySelector('[data-toggle]');
+  const mnav = document.querySelector('[data-mnav]');
+
+  // Rullende tekst trenger samme etikett i ::after
+  document.querySelectorAll('.nav-link').forEach((a) => a.setAttribute('data-label', a.textContent.trim()));
+
+  // Gull-markøren glir mellom menypunktene og hviler på aktiv side
+  const place = (el) => {
+    if (!el) { ind.style.opacity = '0'; return; }
+    const r = el.getBoundingClientRect(), p = list.getBoundingClientRect();
+    ind.style.width = `${r.width - 24}px`;
+    ind.style.transform = `translateX(${r.left - p.left + 12}px)`;
+    ind.style.opacity = '1';
+  };
+  const active = list?.querySelector('[aria-current="page"]');
+  if (list) {
+    requestAnimationFrame(() => { ind.style.transition = 'none'; place(active); requestAnimationFrame(() => (ind.style.transition = '')); });
+    list.querySelectorAll('.nav-link').forEach((a) => a.addEventListener('mouseenter', () => place(a)));
+    list.addEventListener('mouseleave', () => place(active));
+    addEventListener('resize', () => place(active));
+  }
+
+  // Skjul ved scroll ned, vis ved scroll opp
+  let last = scrollY;
+  addEventListener('scroll', () => {
+    const y = scrollY;
+    top.classList.toggle('is-scrolled', y > 20);
+    if (!mnav.classList.contains('open')) top.classList.toggle('is-hidden', y > 320 && y > last + 4);
+    if (y < last - 4) top.classList.remove('is-hidden');
+    last = y;
+  }, { passive: true });
+
+  // Mobilmeny
+  const setOpen = (open) => {
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.querySelector('.nav-toggle-txt').textContent = open ? 'Lukk' : 'Meny';
+    mnav.classList.toggle('open', open);
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+  };
+  toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  mnav.querySelectorAll('a[href]').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+</script>

@@ -1,0 +1,281 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { services, process, prices, contact, kr } from '../../data/site.js';
+const pad = (n) => String(n).padStart(2, '0');
+const total = prices.reduce((a, p) => a + p.price, 0);
+---
+<Layout title="Tjenester – Byggmester Evensen" description="Tilbygg, påbygg, ombygging, bad, tak, kledning, etterisolering og tegning og søknad. Én å forholde seg til – fra befaring til ferdigattest." current="Tjenester">
+  <!-- ── Sidehode ─────────────────────────────────────────── -->
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Brødsmuler"><a href="/">Forside</a><span>/</span><span aria-current="page">Tjenester</span></nav>
+      <div class="ph-grid">
+        <h1 class="display">
+          <span class="line-mask"><span>Det vi</span></span>
+          <span class="line-mask"><span style="--d:.12s">gjør<span class="accent">.</span></span></span>
+        </h1>
+        <div class="reveal" style="--d:.3s">
+          <p class="lead">Små og store oppdrag på eksisterende boliger. Sammen med faste underleverandører tar vi også elektro, rør, maling og graving – så du har én å forholde deg til.</p>
+          <a class="btn" href="/#kontakt">Be om befaring <span class="arr">→</span></a>
+        </div>
+      </div>
+      <ul class="jump reveal" style="--d:.4s" aria-label="Hopp til tjeneste">
+        {services.map((s, i) => <li><a href={`#${s.slug}`}><em>{pad(i + 1)}</em>{s.title}</a></li>)}
+        <li><a href="#priser"><em>→</em>Veiledende priser</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ── Tjenestene ───────────────────────────────────────── -->
+  <section class="svc-detail">
+    <div class="wrap svc-layout">
+      <aside class="spy" aria-label="Tjenester">
+        <p class="spy-title">Tjenester</p>
+        <ol data-spy>
+          {services.map((s, i) => <li><a href={`#${s.slug}`} data-spy-link={s.slug}><span>{pad(i + 1)}</span>{s.title}</a></li>)}
+        </ol>
+        <div class="spy-cta">
+          <p>Usikker på hva du trenger?</p>
+          <a href={contact.phoneHref}>{contact.phone}</a>
+        </div>
+      </aside>
+
+      <div class="svc-items">
+        {services.map((s, i) => (
+          <article id={s.slug} class="svc-item" data-spy-target>
+            <div class="svc-media reveal">
+              <div class="frame"><div class="frame-img"><img src={s.img} alt={s.alt} loading="lazy" decoding="async" /></div></div>
+            </div>
+            <div class="svc-body reveal" style="--d:.1s">
+              <p class="svc-num">{pad(i + 1)} / {pad(services.length)}</p>
+              <h2 class="h-lg">{s.title}</h2>
+              <p class="svc-short">{s.short}</p>
+              <p>{s.long}</p>
+              <ul class="ticks">{s.points.map((p) => <li>{p}</li>)}</ul>
+              <div class="svc-actions">
+                <a class="btn btn-sm" href={`/?gjelder=${encodeURIComponent(s.form)}#kontakt`} data-gjelder={s.form}>Be om befaring for dette <span class="arr">→</span></a>
+                {s.slug === 'tegning-og-soknad' && <a class="link-arrow" href="#priser">Se veiledende priser <span>↓</span></a>}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Én å forholde seg til ─────────────────────────────── -->
+  <section class="section-tight on-gold one">
+    <div class="wrap one-grid">
+      <h2 class="h-lg reveal">Én å forholde seg til</h2>
+      <div class="one-cols reveal" style="--d:.1s">
+        <div>
+          <p class="one-label">Våre egne folk</p>
+          <ul><li>Tømrere</li><li>Murer</li><li>Flislegger</li><li>Prosjektledere</li><li>Energirådgivere</li></ul>
+        </div>
+        <div>
+          <p class="one-label">Faste underleverandører</p>
+          <ul><li>Elektro</li><li>Rør</li><li>Maling</li><li>Graving</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Slik jobber vi ───────────────────────────────────── -->
+  <section class="section how">
+    <div class="wrap how-grid">
+      <div class="how-head">
+        <p class="kicker reveal">Slik jobber vi</p>
+        <h2 class="h-xl reveal">Den som tegner, er også med og bygger.</h2>
+        <p class="reveal" style="--d:.1s">Det gir færre overraskelser og et bedre resultat.</p>
+      </div>
+      <ol class="how-list" data-how>
+        <i class="how-fill" aria-hidden="true" data-how-fill></i>
+        {process.map((s, i) => (
+          <li class="reveal" style={`--d:${i * 0.08}s`}>
+            <span class="how-n">{i + 1}</span>
+            <div><h3>{s.title}</h3><p>{s.text}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ── Priser med kalkulator ────────────────────────────── -->
+  <section id="priser" class="section on-dark prices">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="reveal"><p class="kicker">Veiledende priser</p><h2 class="h-xl">Tegning og søknad – til fastpris</h2></div>
+        <p class="reveal" style="--d:.1s">Vi gir fastpris på hvert tegne- og søknadsoppdrag. Velg det du trenger, og se hva det koster. Prisene er inkludert mva.</p>
+      </div>
+      <div class="calc" data-calc>
+        <ul class="calc-list">
+          {prices.map((p, i) => (
+            <li class="reveal" style={`--d:${i * 0.06}s`}>
+              <label class="calc-row">
+                <input type="checkbox" value={p.price} checked />
+                <span class="calc-box" aria-hidden="true"></span>
+                <span class="calc-txt"><strong>{p.title}</strong><span>{p.text}</span></span>
+                <span class="calc-price">{kr(p.price)}</span>
+              </label>
+            </li>
+          ))}
+        </ul>
+        <div class="calc-sum reveal" style="--d:.15s">
+          <p class="calc-label">Din pakke</p>
+          <p class="calc-total" aria-live="polite"><span data-total>{kr(total)}</span></p>
+          <p class="calc-note"><span data-count-sel>5</span> av {prices.length} valgt · inkl. mva</p>
+          <a class="btn btn-ink" href="/?gjelder=Tegning%20og%20s%C3%B8knad#kontakt" data-gjelder="Tegning og søknad">Be om befaring <span class="arr">→</span></a>
+          <p class="calc-fine">Veiledende priser. Du får et tydelig tilbud etter befaring.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap">
+      <h2>Hva er mulig med <span>ditt hus?</span></h2>
+      <div class="actions">
+        <a class="phone" href={contact.phoneHref}>{contact.phone}</a>
+        <a class="btn" href="/#kontakt">Be om befaring <span class="arr">→</span></a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  // Valgt tjeneste følger med til kontaktskjemaet på forsiden
+  document.querySelectorAll('[data-gjelder]').forEach((a) => a.addEventListener('click', () => {
+    try { sessionStorage.setItem('bme-gjelder', a.dataset.gjelder); } catch (e) {}
+  }));
+
+  // Sidemeny som følger med (scrollspy)
+  const links = document.querySelectorAll('[data-spy-link]');
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      links.forEach((l) => l.classList.toggle('on', l.dataset.spyLink === e.target.id));
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('[data-spy-target]').forEach((t) => spy.observe(t));
+
+  // Prosesslinje
+  const how = document.querySelector('[data-how]'), fill = document.querySelector('[data-how-fill]');
+  addEventListener('scroll', () => {
+    const r = how.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, (innerHeight * 0.7 - r.top) / r.height));
+    fill.style.transform = `scaleY(${p})`;
+  }, { passive: true });
+
+  // Priskalkulator
+  const calc = document.querySelector('[data-calc]');
+  const fmt = (n) => n.toLocaleString('nb-NO').replace(/ /g, ' ') + ' kr';
+  const update = () => {
+    const boxes = [...calc.querySelectorAll('input')];
+    const on = boxes.filter((b) => b.checked);
+    calc.querySelector('[data-total]').textContent = fmt(on.reduce((a, b) => a + +b.value, 0));
+    calc.querySelector('[data-count-sel]').textContent = on.length;
+    const t = calc.querySelector('.calc-total');
+    t.classList.remove('bump'); void t.offsetWidth; t.classList.add('bump');
+  };
+  calc.addEventListener('change', update);
+</script>
+
+<style>
+  .ph-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 32px 64px; align-items: end; }
+  .ph-grid h1 { margin: 0; font-size: clamp(3rem, .6rem + 6.4vw, 7.2rem); }
+  .ph-grid .lead { margin-bottom: 24px; }
+  .jump { list-style: none; margin: clamp(40px, 5vw, 64px) 0 0; padding: 22px 0 0; border-top: 2px solid var(--ink); display: flex; flex-wrap: wrap; gap: 8px; }
+  .jump a { display: inline-flex; gap: 10px; align-items: baseline; padding: 10px 16px; background: var(--white); border: 1px solid var(--line); text-decoration: none; font-weight: 700; font-size: .95rem; transition: background .3s, color .3s, border-color .3s; }
+  .jump a em { font-style: normal; font-size: .78rem; color: var(--green-dk); transition: color .3s; }
+  .jump a:hover { background: var(--ink); color: var(--gold-lt); border-color: var(--ink); }
+  .jump a:hover em { color: var(--gold); }
+  @media (max-width: 900px) { .ph-grid { grid-template-columns: 1fr; } }
+
+  /* Tjenester med sidemeny */
+  .svc-detail { padding-block: clamp(48px, 6vw, 80px) clamp(80px, 10vw, 140px); }
+  .svc-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
+  .spy { position: sticky; top: 110px; }
+  .spy-title { font-weight: 700; font-size: .85rem; color: var(--muted); margin-bottom: 14px; }
+  .spy ol { list-style: none; margin: 0 0 32px; padding: 0; border-left: 2px solid var(--line); }
+  .spy a { display: flex; gap: 12px; padding: 10px 0 10px 18px; margin-left: -2px; border-left: 3px solid transparent; text-decoration: none; font-weight: 600; color: var(--muted); line-height: 1.3; transition: color .3s, border-color .3s, padding .4s var(--ease); }
+  .spy a span { font-size: .78rem; padding-top: 2px; }
+  .spy a:hover { color: var(--ink); padding-left: 24px; }
+  .spy a.on { color: var(--ink); border-color: var(--green); font-weight: 800; }
+  .spy a.on span { color: var(--green); }
+  .spy-cta { background: var(--ink); color: var(--white); padding: 20px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%); }
+  .spy-cta p { margin: 0 0 6px; font-size: .9rem; color: rgba(255, 255, 255, .72); }
+  .spy-cta a { font: 800 1.5rem var(--head); color: var(--gold-lt); text-decoration: none; }
+  .svc-items { display: grid; gap: clamp(80px, 9vw, 130px); }
+  .svc-item { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); align-items: center; scroll-margin-top: 110px; }
+  .svc-item:nth-child(even) .svc-media { order: 2; }
+  .svc-media .frame-img { aspect-ratio: 4 / 5; }
+  .svc-media img { transition: transform 1.2s var(--ease); }
+  .svc-item:hover .svc-media img { transform: scale(1.04); }
+  .svc-num { font-weight: 700; color: var(--green-dk); font-size: .9rem; margin-bottom: 16px; }
+  .svc-body h2 { margin-bottom: 18px; }
+  .svc-short { font-size: 1.15rem; font-weight: 600; color: var(--ink); }
+  .svc-body > p:not(.svc-num):not(.svc-short) { color: var(--muted); }
+  .ticks { list-style: none; margin: 24px 0 28px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; }
+  .ticks li { display: flex; gap: 10px; font-weight: 600; font-size: .95rem; line-height: 1.35; }
+  .ticks li::before { content: ''; flex: none; width: 12px; height: 12px; margin-top: 4px; background: var(--gold); clip-path: polygon(0 0, 100% 0, 100% 60%, 60% 100%, 0 100%); }
+  .svc-actions { display: flex; flex-wrap: wrap; gap: 18px 24px; align-items: center; }
+  @media (max-width: 1000px) {
+    .svc-layout { grid-template-columns: 1fr; }
+    .spy { display: none; }
+  }
+  @media (max-width: 760px) {
+    .svc-item { grid-template-columns: 1fr; }
+    .svc-item:nth-child(even) .svc-media { order: 0; }
+    .svc-media .frame-img { aspect-ratio: 4 / 3; }
+    .ticks { grid-template-columns: 1fr; }
+  }
+
+  /* Én å forholde seg til */
+  .one-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 32px 64px; align-items: start; }
+  .one-grid h2 { margin: 0; }
+  .one-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .one-label { font-weight: 800; border-bottom: 2px solid var(--ink); padding-bottom: 10px; margin-bottom: 12px; }
+  .one ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .one li { padding: 8px 14px; background: var(--ink); color: var(--gold-lt); font-weight: 600; font-size: .95rem; }
+  .one-cols > div:last-child li { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+  @media (max-width: 860px) { .one-grid, .one-cols { grid-template-columns: 1fr; } }
+
+  /* Slik jobber vi – vertikal tidslinje */
+  .how-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
+  .how-head { position: sticky; top: 120px; }
+  .how-head p:last-child { color: var(--muted); font-size: 1.15rem; }
+  .how-list { list-style: none; margin: 0; padding: 0; position: relative; display: grid; gap: 48px; }
+  .how-list::before, .how-fill { content: ''; position: absolute; left: 27px; top: 28px; bottom: 28px; width: 3px; background: var(--line); }
+  .how-fill { background: var(--green); transform: scaleY(0); transform-origin: top; }
+  .how-list li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 28px; position: relative; }
+  .how-n { width: 56px; height: 56px; display: grid; place-items: center; background: var(--gold); font: 800 1.5rem var(--head); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%); }
+  .how-list h3 { font-size: 1.6rem; margin: 10px 0 8px; }
+  .how-list p { color: var(--muted); margin: 0; max-width: 44ch; }
+  @media (max-width: 860px) { .how-grid { grid-template-columns: 1fr; } .how-head { position: static; } }
+
+  /* Priser */
+  .prices h2 { color: var(--white); }
+  .calc { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: start; }
+  .calc-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(252, 218, 141, .25); }
+  .calc-row { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 20px; align-items: start; padding: 22px 8px; border-bottom: 1px solid rgba(252, 218, 141, .25); cursor: pointer; transition: background .3s; }
+  .calc-row:hover { background: rgba(252, 218, 141, .06); }
+  .calc-row input { position: absolute; opacity: 0; }
+  .calc-box { width: 28px; height: 28px; border: 2px solid var(--gold-lt); display: grid; place-items: center; margin-top: 2px; transition: background .25s; }
+  .calc-box::after { content: ''; width: 12px; height: 7px; border-left: 3px solid var(--ink); border-bottom: 3px solid var(--ink); transform: rotate(-45deg) scale(0); margin-top: -3px; transition: transform .25s var(--ease); }
+  .calc-row input:checked + .calc-box { background: var(--gold); border-color: var(--gold); }
+  .calc-row input:checked + .calc-box::after { transform: rotate(-45deg) scale(1); }
+  .calc-row input:focus-visible + .calc-box { outline: 3px solid var(--gold); outline-offset: 3px; }
+  .calc-txt strong { display: block; font: 800 1.3rem/1.2 var(--head); margin-bottom: 4px; }
+  .calc-txt span { color: rgba(255, 255, 255, .7); font-size: .95rem; }
+  .calc-price { font: 800 1.3rem var(--head); color: var(--gold-lt); white-space: nowrap; font-variant-numeric: tabular-nums; transition: opacity .3s; }
+  .calc-row:has(input:not(:checked)) .calc-price, .calc-row:has(input:not(:checked)) .calc-txt { opacity: .45; }
+  .calc-sum { position: sticky; top: 110px; background: var(--gold); color: var(--ink); padding: clamp(28px, 3vw, 40px); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 36px), calc(100% - 36px) 100%, 0 100%); }
+  .calc-label { font-weight: 700; margin-bottom: 6px; }
+  .calc-total { font: 800 clamp(2.6rem, 1.8rem + 2.4vw, 4rem)/1 var(--head); letter-spacing: -0.03em; margin-bottom: 8px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .calc-total.bump { animation: bump .45s var(--ease); }
+  @keyframes bump { 40% { transform: scale(1.05); } }
+  .calc-note { font-weight: 600; margin-bottom: 24px; }
+  .calc-fine { font-size: .85rem; margin: 18px 0 0; opacity: .8; }
+  @media (max-width: 860px) { .calc { grid-template-columns: 1fr; } .calc-sum { position: static; } }
+  @media (max-width: 520px) { .calc-row { grid-template-columns: 28px minmax(0, 1fr); } .calc-price { grid-column: 2; } }
+</style>

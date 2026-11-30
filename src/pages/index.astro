@@ -1,0 +1,645 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Person from '../components/Person.astro';
+import SongPlayer from '../components/SongPlayer.astro';
+import YouTube from '../components/YouTube.astro';
+import { services, process, projects, drones, crewPhotos, owners, team, facts, formOptions, contact } from '../data/site.js';
+const pad = (n) => String(n).padStart(2, '0');
+---
+<Layout>
+  <!-- ── Hero ─────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <h1 class="display">
+          <span class="line-mask"><span>Nytt liv i</span></span>
+          <span class="line-mask"><span style="--d:.12s">samme <span class="accent">bolig</span></span></span>
+        </h1>
+        <div class="hero-aside reveal" style="--d:.35s">
+          <p class="lead">Vi bygger om, bygger på og pusser opp eksisterende boliger i Follo og sørøstre Oslo – fra første skisse til ferdigattest.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#kontakt">Be om befaring <span class="arr">→</span></a>
+            <a class="btn btn-line" href="#prosjekter">Se prosjekter</a>
+          </div>
+          <p class="hero-phone">Eller ring oss på <a href={contact.phoneHref}>{contact.phone}</a></p>
+        </div>
+      </div>
+      <div class="frame hero-frame reveal" style="--d:.2s">
+        <div class="frame-img">
+          <img data-parallax src="/assets/bilder/terrasse-luftfoto.jpg" alt="Enebolig med ny terrasse og takterrasse, sett fra lufta" width="1360" height="765" fetchpriority="high" />
+        </div>
+      </div>
+      <ul class="hero-trust reveal">
+        <li>Siden 2005</li><li>Mesterbedrift</li><li>Energirådgivere godkjent hos Enova</li><li>Godkjent lærebedrift</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ── BME Julejakten (skjules automatisk etter 5. desember 2026) ── -->
+  <section id="julejakten" class="jj on-dark" data-julejakt aria-labelledby="jj-tittel">
+    <div class="jj-lights" aria-hidden="true"></div>
+    <div class="wrap jj-in">
+      <div class="jj-text reveal">
+        <p class="kicker">BME Julejakten · Lørdag 5. desember · Torget i Ski</p>
+        <h2 id="jj-tittel" class="h-xl">Vi gir bort en uke – <span class="accent">igjen!</span></h2>
+        <p class="lead">I 2023 ga vi bort én ukes arbeid. Nå gjør vi det igjen: Vinneren av BME Julejakten får en av tømrerne våre i en hel uke. Skattejakt og poengkamp på mobilen, for hele familien. Gratis å delta.</p>
+        <div class="hero-actions">
+          <a class="btn" href="https://www.byggmesterevensen.no/julejakten/pamelding/" target="_blank" rel="noopener">Meld deg på gratis <span class="arr">↗</span></a>
+          <a class="btn btn-line" href="https://www.byggmesterevensen.no/julejakten/" target="_blank" rel="noopener">Les mer om Julejakten</a>
+        </div>
+      </div>
+      <div class="jj-prize reveal" style="--d:.15s">
+        <p class="jj-label">Premien</p>
+        <p class="jj-big">1 tømrer<br />i 1 uke</p>
+        <p class="jj-val">Verdi ca. 50 000 kr</p>
+        <div class="jj-count" data-countdown="2026-12-04T23:00:00Z" aria-label="Tid igjen til Julejakten">
+          <div><strong data-d>–</strong><span>dager</span></div>
+          <div><strong data-h>–</strong><span>timer</span></div>
+          <div><strong data-m>–</strong><span>min</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Fakta ────────────────────────────────────────────── -->
+  <section class="facts on-gold" aria-label="Hvorfor velge oss">
+    <ul class="wrap">
+      {facts.map((f, i) => (
+        <li class="reveal" style={`--d:${i * 0.07}s`}>
+          <strong>{f.big === '20 fagfolk' ? <><span data-count="20">20</span> fagfolk</> : f.big}</strong>
+          <span>{f.small}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- ── Tjenester ───────────────────────────────────────── -->
+  <section id="tjenester" class="section svc">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="reveal"><p class="kicker">Tjenester</p><h2 class="h-xl">Det vi gjør</h2></div>
+        <p class="reveal" style="--d:.1s">Små og store oppdrag på eksisterende boliger. Sammen med faste underleverandører tar vi også elektro, rør, maling og graving – så du har én å forholde deg til.</p>
+      </div>
+
+      <div class="svc-grid">
+        <ol class="svc-list" data-svc>
+          {services.map((s, i) => (
+            <li class="reveal" style={`--d:${i * 0.05}s`}>
+              <a class:list={['svc-row', { active: i === 0 }]} href={`/tjenester/#${s.slug}`} data-i={i}>
+                <span class="svc-n">{pad(i + 1)}</span>
+                <span class="svc-t">{s.title}</span>
+                <span class="svc-arr" aria-hidden="true">→</span>
+                <span class="svc-p">{s.short}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+        <div class="svc-preview" aria-hidden="true">
+          <div class="frame">
+            <div class="frame-img svc-imgs">
+              {services.map((s, i) => <img class:list={{ on: i === 0 }} src={s.img} alt="" loading="lazy" decoding="async" />)}
+            </div>
+          </div>
+          <p class="svc-caption" data-svc-text>{services[0].short}</p>
+        </div>
+      </div>
+
+      <div class="svc-foot reveal">
+        <ul class="chips"><li>Tømrer</li><li>Murer</li><li>Flislegger</li><li>Prosjektleder</li><li class="sub">+ Elektro</li><li class="sub">+ Rør</li><li class="sub">+ Maling</li><li class="sub">+ Graving</li></ul>
+        <a class="link-arrow" href="/tjenester/">Alle tjenester og veiledende priser <span>→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Prosjekter: horisontal scroll ───────────────────── -->
+  <section id="prosjekter" class="proj on-dark">
+    <div class="proj-pin" data-hscroll>
+      <div class="proj-sticky">
+        <div class="wrap proj-head">
+          <div><p class="kicker">Prosjekter</p><h2 class="h-xl">Noen av prosjektene våre</h2></div>
+          <div class="proj-meta">
+            <p>Et utvalg av det vi har bygget. Vi setter deg gjerne i kontakt med tidligere kunder.</p>
+            <div class="proj-ctrl">
+              <span class="proj-count"><b data-cur>01</b> / {pad(projects.length)}</span>
+              <button class="arrow-btn" data-prev aria-label="Forrige prosjekt">←</button>
+              <button class="arrow-btn" data-next aria-label="Neste prosjekt">→</button>
+            </div>
+          </div>
+        </div>
+        <div class="proj-track-wrap">
+          <ul class="proj-track" data-track>
+            {projects.map((p, i) => (
+              <li class="proj-card" style={`--ar:${p.w}/${p.h}`}>
+                <button class="proj-open" data-lb={i} aria-label={`Vis større: ${p.title}`}>
+                  <span class="proj-img"><img src={p.img} alt={p.title} width={p.w} height={p.h} loading="lazy" decoding="async" /></span>
+                </button>
+                <div class="proj-cap">
+                  <span class="proj-n">{pad(i + 1)}</span>
+                  <div><h3>{p.title}</h3><p>{p.text}</p></div>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="wrap"><div class="proj-progress"><i data-bar></i></div></div>
+      </div>
+    </div>
+
+    <div class="wrap lufta">
+      <div class="section-head">
+        <div class="reveal"><p class="kicker">Fra lufta</p><h2 class="h-lg">Noen prosjekter kommer best til sin rett ovenfra</h2></div>
+        <p class="reveal">Trykk for å spille av dronevideoene våre.</p>
+      </div>
+      <div class="lufta-grid">
+        {drones.map((d, i) => <div class="reveal" style={`--d:${i * 0.1}s`}><YouTube id={d.id} title={d.title} text={d.text} /></div>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Slik jobber vi ──────────────────────────────────── -->
+  <section class="section steps" data-steps>
+    <div class="wrap">
+      <div class="section-head">
+        <div class="reveal"><p class="kicker">Slik jobber vi</p><h2 class="h-xl">Fra befaring til ferdigattest</h2></div>
+        <p class="reveal" style="--d:.1s">Den som tegner og planlegger prosjektet ditt, er også med og bygger det. Det gir færre overraskelser og et bedre resultat.</p>
+      </div>
+      <div class="steps-line" aria-hidden="true"><i data-steps-fill></i></div>
+      <ol class="steps-list">
+        {process.map((s, i) => (
+          <li class="reveal" style={`--d:${i * 0.1}s`}>
+            <span class="step-n">{i + 1}</span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ── Menneskene bak ──────────────────────────────────── -->
+  <section id="om-oss" class="section people on-dark">
+    <div class="wrap people-grid">
+      <div class="people-text reveal">
+        <p class="kicker">Om oss</p>
+        <h2 class="h-xl">Menneskene bak</h2>
+        <p class="lead">Byggmester Evensen er først og fremst menneskene som jobber her – tømrere, lærlinger og prosjektledere som tar vare på solid håndverk. Mange av fagfolkene våre startet som lærlinger hos oss.</p>
+        <p class="people-hint">Hold over et bilde – eller trykk på mobil – og se gjengen tegnet av Steve Rampton.</p>
+        <a class="btn btn-line" href="/om-oss/">Møt hele gjengen <span class="arr">→</span></a>
+      </div>
+      <div class="people-owners">
+        {owners.map((p, i) => <div class="reveal" style={`--d:${i * 0.1}s`}><Person p={p} /></div>)}
+      </div>
+    </div>
+    <div class="marquee" aria-label="Hele gjengen">
+      <ul class="marquee-track">
+        {[...team, ...team].map((p, i) => (
+          <li aria-hidden={i >= team.length ? 'true' : undefined}>
+            <img src={p.img} alt={i < team.length ? `${p.name}, ${p.role}` : ''} width="600" height="800" loading="lazy" decoding="async" />
+            <span>{p.name}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <SongPlayer />
+
+  <!-- ── Fra byggeplassen ────────────────────────────────── -->
+  <section id="byggeplassen" class="section site">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="reveal"><p class="kicker">Fra byggeplassen</p><h2 class="h-xl">Hverdagen vår</h2></div>
+        <p class="reveal">Tatt av de ansatte selv. Følg oss gjerne på Facebook for flere bilder fra byggeplassene våre.</p>
+      </div>
+      <div class="site-grid">
+        {crewPhotos.map((c, i) => (
+          <figure class="reveal" style={`--d:${i * 0.1}s`}>
+            <div class="site-img cut"><img src={c.img} alt={c.alt} width="765" height="1020" loading="lazy" decoding="async" /></div>
+            <figcaption>{c.alt}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <a class="link-arrow site-link" href={contact.facebook} target="_blank" rel="noopener">Følg oss på Facebook <span>↗</span></a>
+    </div>
+  </section>
+
+  <!-- ── Kontakt ─────────────────────────────────────────── -->
+  <section id="kontakt" class="contact on-green">
+    <div class="wrap contact-in">
+      <div class="contact-text reveal">
+        <p class="kicker light">Be om befaring</p>
+        <h2 class="h-xl">Hva er mulig med ditt hus?</h2>
+        <p class="contact-lead">Ring, send en e-post eller fyll ut skjemaet – så tar vi kontakt for en uforpliktende befaring.</p>
+        <a class="contact-phone" href={contact.phoneHref}>{contact.phone}</a>
+        <a class="contact-mail" href={`mailto:${contact.email}`}>{contact.email}</a>
+        <p class="contact-addr">{contact.address}</p>
+        <a class="link-arrow contact-reviews" href={contact.google} target="_blank" rel="noopener">Se hva kundene sier på Google <span>↗</span></a>
+      </div>
+
+      <div class="form-card reveal" style="--d:.1s">
+        <form class="form" data-form novalidate>
+          <label>Navn<input name="navn" autocomplete="name" required /></label>
+          <div class="row2">
+            <label>Telefon<input name="telefon" type="tel" autocomplete="tel" required /></label>
+            <label><span>E-post <em>(valgfritt)</em></span><input name="epost" type="email" autocomplete="email" /></label>
+          </div>
+          <label>Hvor bor du?<input name="sted" placeholder="F.eks. Kolbotn" /></label>
+          <fieldset>
+            <legend>Hva gjelder det?</legend>
+            <div class="pills">
+              {formOptions.map((o, i) => (
+                <label class="pill"><input type="radio" name="gjelder" value={o} checked={i === 0} /><span>{o}</span></label>
+              ))}
+            </div>
+          </fieldset>
+          <label>Fortell kort om prosjektet<textarea name="melding" rows="4"></textarea></label>
+          <p class="form-err" data-err hidden>Fyll inn navn og telefonnummer, så vi kan nå deg.</p>
+          <button class="btn btn-ink" type="submit">Send forespørsel <span class="arr">→</span></button>
+        </form>
+        <div class="form-done" data-done hidden>
+          <p class="kicker">Takk!</p>
+          <h3>Vi har fått forespørselen din.</h3>
+          <p>Vi tar kontakt for å avtale en uforpliktende befaring. Haster det, ring oss på {contact.phone}.</p>
+          <p class="demo-note">Dette er en demoversjon – skjemaet sender ingenting.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lysboks for prosjektbilder -->
+  <dialog class="lb" data-lightbox aria-label="Prosjektbilde">
+    <div class="lb-in">
+      <img data-lb-img alt="" />
+      <div class="lb-bar">
+        <div><strong data-lb-title></strong><span data-lb-text></span></div>
+        <div class="lb-btns">
+          <button class="arrow-btn" data-lb-prev aria-label="Forrige">←</button>
+          <button class="arrow-btn" data-lb-next aria-label="Neste">→</button>
+          <button class="arrow-btn" data-lb-close aria-label="Lukk">✕</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</Layout>
+
+<script define:vars={{ projects, services }}>
+  window.__BME = { projects, services };
+</script>
+
+<script>
+  const { projects, services } = window.__BME;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Julejakten: nedtelling, og skjul seksjonen etter 5. desember
+  const jj = document.querySelector('[data-julejakt]');
+  if (Date.now() > Date.UTC(2026, 11, 5, 23, 0)) jj?.remove();
+  const cd = document.querySelector('[data-countdown]');
+  if (cd) {
+    const target = new Date(cd.dataset.countdown).getTime();
+    const tick = () => {
+      const ms = Math.max(0, target - Date.now());
+      cd.querySelector('[data-d]').textContent = Math.floor(ms / 864e5);
+      cd.querySelector('[data-h]').textContent = Math.floor((ms % 864e5) / 36e5);
+      cd.querySelector('[data-m]').textContent = Math.floor((ms % 36e5) / 6e4);
+    };
+    tick(); setInterval(tick, 30000);
+  }
+
+  // Hero: bildet zoomer rolig ut når du scroller
+  const hero = document.querySelector('[data-parallax]');
+  if (hero && !reduce) {
+    addEventListener('scroll', () => {
+      const p = Math.min(1, scrollY / innerHeight);
+      hero.style.transform = `scale(${1.12 - p * 0.12}) translateY(${p * 4}%)`;
+    }, { passive: true });
+    hero.style.transform = 'scale(1.12)';
+  }
+
+  // Tjenester: forhåndsvisning følger hover/fokus
+  const svc = document.querySelector('[data-svc]');
+  if (svc) {
+    const imgs = document.querySelectorAll('.svc-imgs img'), txt = document.querySelector('[data-svc-text]');
+    const rows = svc.querySelectorAll('.svc-row');
+    const show = (i) => {
+      rows.forEach((r) => r.classList.toggle('active', +r.dataset.i === i));
+      imgs.forEach((im, k) => im.classList.toggle('on', k === i));
+      txt.textContent = services[i].short;
+    };
+    rows.forEach((r) => { r.addEventListener('mouseenter', () => show(+r.dataset.i)); r.addEventListener('focus', () => show(+r.dataset.i)); });
+  }
+
+  // Prosjekter: vertikal scroll blir horisontal bevegelse (desktop), ellers vanlig sveip
+  const pin = document.querySelector('[data-hscroll]');
+  const track = document.querySelector('[data-track]');
+  const bar = document.querySelector('[data-bar]');
+  const curEl = document.querySelector('.proj-count [data-cur]');
+  const cards = [...track.children];
+  const desktop = () => innerWidth > 900 && !reduce;
+  let maxX = 0;
+  const layout = () => {
+    if (desktop()) {
+      pin.classList.add('pinned');
+      track.style.transform = '';
+      maxX = Math.max(0, track.scrollWidth - track.parentElement.clientWidth);
+      pin.style.height = `${maxX + innerHeight}px`;
+    } else {
+      pin.classList.remove('pinned');
+      pin.style.height = '';
+      track.style.transform = '';
+    }
+    onScroll();
+  };
+  const setCur = (p) => { const i = Math.min(cards.length - 1, Math.round(p * (cards.length - 1))); curEl.textContent = String(i + 1).padStart(2, '0'); };
+  const onScroll = () => {
+    if (desktop()) {
+      const r = pin.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, -r.top / (pin.offsetHeight - innerHeight || 1)));
+      track.style.transform = `translate3d(${-p * maxX}px,0,0)`;
+      bar.style.transform = `scaleX(${p})`;
+      setCur(p);
+    } else {
+      const w = track.parentElement;
+      const p = w.scrollLeft / Math.max(1, w.scrollWidth - w.clientWidth);
+      bar.style.transform = `scaleX(${p})`;
+      setCur(p);
+    }
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  track.parentElement.addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', layout);
+  addEventListener('load', layout);
+  layout();
+  const go = (dir) => {
+    const cur = +curEl.textContent - 1, next = Math.max(0, Math.min(cards.length - 1, cur + dir));
+    if (desktop()) {
+      const top = pin.getBoundingClientRect().top + scrollY;
+      scrollTo({ top: top + (next / (cards.length - 1)) * (pin.offsetHeight - innerHeight), behavior: 'smooth' });
+    } else {
+      cards[next].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+    }
+  };
+  document.querySelector('[data-prev]').addEventListener('click', () => go(-1));
+  document.querySelector('[data-next]').addEventListener('click', () => go(1));
+
+  // Lysboks
+  const lb = document.querySelector('[data-lightbox]');
+  let lbi = 0;
+  const lbShow = (i) => {
+    lbi = (i + projects.length) % projects.length;
+    const p = projects[lbi];
+    lb.querySelector('[data-lb-img]').src = p.img;
+    lb.querySelector('[data-lb-img]').alt = p.title;
+    lb.querySelector('[data-lb-title]').textContent = p.title;
+    lb.querySelector('[data-lb-text]').textContent = p.text;
+  };
+  document.querySelectorAll('[data-lb]').forEach((b) => b.addEventListener('click', () => { lbShow(+b.dataset.lb); lb.showModal(); }));
+  lb.querySelector('[data-lb-prev]').addEventListener('click', () => lbShow(lbi - 1));
+  lb.querySelector('[data-lb-next]').addEventListener('click', () => lbShow(lbi + 1));
+  lb.querySelector('[data-lb-close]').addEventListener('click', () => lb.close());
+  lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
+  lb.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') lbShow(lbi - 1); if (e.key === 'ArrowRight') lbShow(lbi + 1); });
+
+  // Slik jobber vi: linjen fylles mens du scroller
+  const steps = document.querySelector('[data-steps]');
+  const fill = document.querySelector('[data-steps-fill]');
+  if (steps) addEventListener('scroll', () => {
+    const r = steps.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, (innerHeight * 0.85 - r.top) / (r.height * 0.7)));
+    fill.style.transform = `scaleX(${p})`;
+  }, { passive: true });
+
+  // Kontaktskjema: forhåndsvalgt tjeneste fra Tjenester-siden, og demo-innsending
+  const form = document.querySelector('[data-form]');
+  let pre = new URLSearchParams(location.search).get('gjelder');
+  try { pre = pre || sessionStorage.getItem('bme-gjelder'); sessionStorage.removeItem('bme-gjelder'); } catch (e) {}
+  if (pre) {
+    const r = [...form.querySelectorAll('input[name="gjelder"]')].find((x) => x.value === pre);
+    if (r) r.checked = true;
+  }
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const ok = form.navn.value.trim() && form.telefon.value.trim();
+    form.querySelector('[data-err]').hidden = !!ok;
+    form.navn.toggleAttribute('aria-invalid', !form.navn.value.trim());
+    form.telefon.toggleAttribute('aria-invalid', !form.telefon.value.trim());
+    if (!ok) return;
+    form.hidden = true;
+    document.querySelector('[data-done]').hidden = false;
+  });
+</script>
+
+<style>
+  /* Hero */
+  .hero { padding-top: clamp(40px, 6vw, 80px); padding-bottom: clamp(56px, 7vw, 96px); overflow: hidden; }
+  .hero-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: 24px 56px; align-items: end; margin-bottom: clamp(32px, 4vw, 56px); }
+  .hero h1 { margin: 0; color: var(--ink); font-size: clamp(3.2rem, 1rem + 7.6vw, 8.6rem); }
+  .hero-aside .lead { margin-bottom: 26px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+  .hero-phone { color: var(--muted); margin: 0; }
+  .hero-phone a { font-weight: 800; color: var(--ink); text-underline-offset: 4px; text-decoration-color: var(--gold); text-decoration-thickness: 2px; }
+  .hero-frame .frame-img { aspect-ratio: 2.35 / 1; }
+  .hero-frame .frame-img img { transform-origin: 50% 40%; will-change: transform; }
+  .hero-trust { list-style: none; margin: 28px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 28px; font-weight: 600; font-size: .95rem; color: var(--muted); }
+  .hero-trust li { display: flex; align-items: center; gap: 10px; }
+  .hero-trust li::before { content: ''; width: 10px; height: 10px; background: var(--green); clip-path: polygon(0 0, 100% 0, 100% 60%, 60% 100%, 0 100%); }
+  @media (max-width: 960px) {
+    .hero-top { grid-template-columns: 1fr; }
+    .hero-frame .frame-img { aspect-ratio: 4 / 3; }
+  }
+
+  /* Julejakten */
+  .jj { position: relative; padding-block: clamp(80px, 9vw, 130px) clamp(72px, 8vw, 110px); overflow: hidden; }
+  .jj-lights { position: absolute; top: 0; left: 0; right: 0; height: 22px;
+    background:
+      radial-gradient(circle at 12px 11px, #e3423b 4px, transparent 5px) 0 0 / 96px 22px,
+      radial-gradient(circle at 36px 11px, var(--gold) 4px, transparent 5px) 0 0 / 96px 22px,
+      radial-gradient(circle at 60px 11px, var(--green) 4px, transparent 5px) 0 0 / 96px 22px,
+      radial-gradient(circle at 84px 11px, #fff 4px, transparent 5px) 0 0 / 96px 22px;
+    animation: twinkle 2.4s steps(2) infinite; }
+  @keyframes twinkle { 50% { opacity: .55; } }
+  .jj-in { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+  .jj h2 { color: var(--white); }
+  .jj .lead { max-width: 52ch; margin-bottom: 30px; }
+  .jj-prize { background: var(--gold); color: var(--ink); padding: clamp(28px, 3vw, 44px);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 40px), calc(100% - 40px) 100%, 0 100%); }
+  .jj-label { font-weight: 700; margin-bottom: 10px; }
+  .jj-big { font: 800 clamp(2.6rem, 1.6rem + 3vw, 4.4rem)/.92 var(--head); letter-spacing: -0.035em; margin-bottom: 14px; }
+  .jj-val { font-size: 1.1rem; font-weight: 600; margin-bottom: 28px; }
+  .jj-count { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .jj-count div { background: var(--ink); padding: 16px 10px; text-align: center; }
+  .jj-count strong { display: block; font: 800 2.1rem/1 var(--head); color: var(--gold-lt); font-variant-numeric: tabular-nums; }
+  .jj-count span { font-size: .8rem; color: rgba(255, 255, 255, .75); }
+  @media (max-width: 900px) { .jj-in { grid-template-columns: 1fr; } }
+
+  /* Fakta */
+  .facts ul { list-style: none; margin: 0; padding-block: 34px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; }
+  .facts li { border-left: 4px solid var(--ink); padding-left: 16px; }
+  .facts strong { display: block; font: 800 clamp(1.25rem, 1rem + .8vw, 1.6rem)/1.05 var(--head); letter-spacing: -0.02em; margin-bottom: 6px; }
+  .facts li > span { font-size: .92rem; line-height: 1.4; display: block; }
+  @media (max-width: 960px) { .facts ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } .facts li:last-child { grid-column: 1 / -1; } }
+
+  /* Tjenester */
+  .svc-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
+  .svc-list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+  .svc-row { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: 0 16px; padding: 24px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); position: relative; }
+  .svc-row::before { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--green); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease); }
+  .svc-n { font: 700 .9rem var(--body); color: var(--muted); transition: color .3s; }
+  .svc-t { font: 800 clamp(1.5rem, 1.1rem + 1.4vw, 2.4rem)/1.05 var(--head); letter-spacing: -0.025em; transition: transform .5s var(--ease), color .3s; }
+  .svc-arr { font-size: 1.6rem; width: 52px; height: 52px; display: grid; place-items: center; background: var(--gold); opacity: 0; transform: translateX(-12px);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%); transition: opacity .35s, transform .45s var(--ease); }
+  .svc-p { display: none; grid-column: 2 / 3; color: var(--muted); margin-top: 8px; font-size: .98rem; }
+  .svc-row.active .svc-t, .svc-row:hover .svc-t { transform: translateX(10px); color: var(--green-dk); }
+  .svc-row.active .svc-n, .svc-row:hover .svc-n { color: var(--green); }
+  .svc-row.active .svc-arr, .svc-row:hover .svc-arr { opacity: 1; transform: none; }
+  .svc-row.active::before, .svc-row:hover::before { transform: scaleX(1); }
+  .svc-preview { position: sticky; top: 110px; }
+  .svc-imgs { aspect-ratio: 4 / 4.4; }
+  .svc-imgs img { position: absolute; inset: 0; opacity: 0; transform: scale(1.06); transition: opacity .6s var(--ease), transform 1.2s var(--ease); }
+  .svc-imgs img.on { opacity: 1; transform: none; }
+  .svc-caption { margin: 18px 0 0; padding-left: 16px; border-left: 4px solid var(--gold); color: var(--muted); min-height: 3.2em; }
+  .svc-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; margin-top: 48px; }
+  .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; }
+  .chips li { padding: 8px 14px; background: var(--white); border: 1px solid var(--line); font-weight: 600; font-size: .9rem; }
+  .chips li.sub { background: transparent; color: var(--muted); }
+  @media (max-width: 900px) {
+    .svc-grid { grid-template-columns: 1fr; }
+    .svc-preview { display: none; }
+    .svc-p { display: block; }
+    .svc-row { grid-template-columns: 40px minmax(0, 1fr) auto; }
+    .svc-arr { opacity: 1; transform: none; width: 44px; height: 44px; font-size: 1.2rem; }
+  }
+
+  /* Prosjekter */
+  .proj { padding-top: clamp(80px, 9vw, 120px); }
+  .proj-pin { position: relative; }
+  .proj-sticky { padding-bottom: 24px; }
+  .proj-pin.pinned .proj-sticky { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; padding-top: 40px; overflow: hidden; }
+  .proj-head { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px 64px; align-items: end; margin-bottom: clamp(28px, 3vw, 44px); }
+  .proj-head h2 { margin: 0; color: var(--white); }
+  .proj-meta p { color: rgba(255, 255, 255, .72); max-width: 44ch; }
+  .proj-ctrl { display: flex; align-items: center; gap: 10px; }
+  .proj-count { font-weight: 700; color: rgba(255, 255, 255, .6); margin-right: auto; font-variant-numeric: tabular-nums; }
+  .proj-count b { color: var(--gold); font: 800 1.6rem var(--head); }
+  .arrow-btn { width: 52px; height: 52px; border: 2px solid var(--gold-lt); background: transparent; color: var(--gold-lt); font-size: 1.2rem; cursor: pointer;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%); transition: background .3s, color .3s; }
+  .arrow-btn:hover { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+  .proj-track-wrap { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-left: max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad))); scroll-padding-left: max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad))); }
+  .proj-track-wrap::-webkit-scrollbar { display: none; }
+  .pinned .proj-track-wrap { overflow: visible; scroll-snap-type: none; }
+  .proj-track { list-style: none; margin: 0; padding: 0 var(--pad) 0 0; display: flex; gap: clamp(20px, 2.4vw, 36px); width: max-content; will-change: transform; }
+  .proj-card { scroll-snap-align: start; flex: none; min-width: 0; }
+  .proj-open { height: min(52vh, 500px); aspect-ratio: var(--ar); padding: 0; border: 0; background: var(--ink-2); cursor: zoom-in; display: block; }
+  .proj-img { display: block; width: 100%; height: 100%; overflow: hidden; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 26px), calc(100% - 26px) 100%, 0 100%); }
+  .proj-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+  .proj-open:hover img { transform: scale(1.05); }
+  .proj-cap { display: flex; gap: 14px; padding-top: 16px; max-width: 40ch; }
+  .proj-n { font: 800 1rem var(--head); color: var(--gold); padding-top: 3px; }
+  .proj-cap h3 { font-size: 1.3rem; color: var(--white); margin: 0 0 4px; }
+  .proj-cap p { color: rgba(255, 255, 255, .7); font-size: .95rem; margin: 0; }
+  .proj-progress { height: 3px; background: rgba(252, 218, 141, .18); margin-top: 32px; }
+  .proj-progress i { display: block; height: 100%; background: var(--gold); transform: scaleX(0); transform-origin: left; }
+  .lufta { padding-top: clamp(72px, 8vw, 120px); padding-bottom: clamp(80px, 10vw, 140px); }
+  .lufta h2 { color: var(--white); max-width: 18ch; }
+  .lufta-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); }
+  @media (max-width: 900px) {
+    .proj-head { grid-template-columns: 1fr; }
+    .proj-card { width: min(82vw, 520px); }
+    .proj-open { aspect-ratio: 4 / 3; height: auto; width: 100%; }
+    .lufta-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Slik jobber vi */
+  .steps-line { height: 3px; background: var(--line); margin-bottom: -27px; position: relative; top: 27px; margin-inline: 27px; }
+  .steps-line i { display: block; height: 100%; background: var(--green); transform: scaleX(0); transform-origin: left; }
+  .steps-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; position: relative; }
+  .step-n { width: 56px; height: 56px; display: grid; place-items: center; background: var(--gold); font: 800 1.5rem var(--head); margin-bottom: 24px;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%); }
+  .steps-list h3 { font-size: 1.45rem; margin-bottom: 10px; }
+  .steps-list p { color: var(--muted); margin: 0; }
+  @media (max-width: 900px) {
+    .steps-line { display: none; }
+    .steps-list { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) { .steps-list { grid-template-columns: 1fr; } }
+
+  /* Menneskene bak */
+  .people { padding-bottom: 0; overflow: hidden; }
+  .people-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+  .people h2 { color: var(--gold); }
+  .people-hint { font-size: .92rem; color: rgba(255, 255, 255, .6); margin-bottom: 28px; }
+  .people-owners { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .people-owners > div:nth-child(2) { transform: translateY(40px); }
+  .people-owners > div:nth-child(2).reveal:not(.in) { transform: translateY(68px); }
+  .marquee { margin-top: clamp(80px, 9vw, 130px); padding-block: 0 clamp(64px, 7vw, 100px); overflow: hidden; }
+  .marquee-track { list-style: none; margin: 0; padding: 0; display: flex; gap: 14px; width: max-content; animation: marq 60s linear infinite; }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+  .marquee li { width: 150px; flex: none; }
+  .marquee img { width: 150px; height: 200px; object-fit: cover; transition: transform .5s var(--ease); }
+  .marquee li:hover img { transform: translateY(-6px); }
+  .marquee span { display: block; font-size: .85rem; font-weight: 600; margin-top: 8px; color: rgba(255, 255, 255, .7); }
+  @keyframes marq { to { transform: translateX(calc(-50% - 7px)); } }
+  @media (max-width: 900px) {
+    .people-grid { grid-template-columns: 1fr; }
+    .people-owners { gap: 12px; }
+    .people-owners > div:nth-child(2) { transform: none; }
+    .person figcaption span { font-size: .8rem; }
+  }
+
+  /* Fra byggeplassen */
+  .site-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 32px); align-items: start; }
+  .site-grid figure { margin: 0; }
+  .site-grid figure:nth-child(2) { margin-top: 64px; }
+  .site-img { aspect-ratio: 3 / 4; overflow: hidden; background: var(--line); }
+  .site-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+  .site-grid figure:hover img { transform: scale(1.04); }
+  .site-grid figcaption { margin-top: 12px; font-size: .9rem; color: var(--muted); }
+  .site-link { margin-top: 40px; }
+  @media (max-width: 760px) {
+    .site-grid { grid-template-columns: repeat(3, 72vw); overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); }
+    .site-grid figure { scroll-snap-align: start; }
+    .site-grid figure:nth-child(2) { margin-top: 0; }
+  }
+
+  /* Kontakt */
+  .contact-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(40px, 6vw, 96px); padding-block: clamp(80px, 10vw, 140px); align-items: start; }
+  .contact h2 { color: var(--white); }
+  .contact-lead { font-size: 1.15rem; color: rgba(255, 255, 255, .88); max-width: 38ch; margin-bottom: 32px; }
+  .contact-phone { display: block; font: 800 clamp(2.6rem, 1.6rem + 3vw, 4.4rem)/1 var(--head); letter-spacing: -0.03em; color: var(--gold-lt); text-decoration: none; margin-bottom: 14px; transition: color .3s; }
+  .contact-phone:hover { color: var(--white); }
+  .contact-mail { font-size: 1.15rem; font-weight: 700; color: var(--white); text-underline-offset: 4px; }
+  .contact-addr { margin: 10px 0 32px; color: rgba(255, 255, 255, .78); }
+  .contact-reviews { color: var(--white); border-color: var(--gold); }
+  .form-card { background: var(--white); color: var(--ink); padding: clamp(24px, 3.4vw, 48px);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 40px), calc(100% - 40px) 100%, 0 100%); }
+  .form { display: grid; gap: 18px; }
+  .form label, .form legend { display: grid; gap: 8px; font-weight: 700; font-size: .95rem; }
+  .form em { font-weight: 500; color: var(--muted); font-style: normal; }
+  .form input:not([type='radio']), .form textarea { font: 400 16px var(--body); padding: 14px 16px; border: 2px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 0; transition: border-color .25s, background .25s; width: 100%; }
+  .form input:focus, .form textarea:focus { outline: none; border-color: var(--green); background: var(--white); }
+  .form [aria-invalid] { border-color: #c2412b !important; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .form fieldset { border: 0; padding: 0; margin: 0; }
+  .form legend { margin-bottom: 10px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill { position: relative; display: block !important; cursor: pointer; }
+  .pill input { position: absolute; opacity: 0; inset: 0; }
+  .pill span { display: block; padding: 10px 14px; border: 2px solid var(--line); font-weight: 600; font-size: .9rem; transition: all .25s; }
+  .pill:hover span { border-color: var(--ink); }
+  .pill input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--gold-lt); }
+  .pill input:focus-visible + span { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .form-err { color: #c2412b; font-weight: 600; margin: 0; }
+  .form button { justify-self: start; }
+  .form-done h3 { font-size: 2rem; }
+  .demo-note { font-size: .85rem; color: var(--muted); }
+  @media (max-width: 900px) { .contact-in { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .row2 { grid-template-columns: 1fr; } }
+
+  /* Lysboks */
+  .lb { border: 0; padding: 0; background: transparent; max-width: min(1200px, 94vw); width: 100%; }
+  .lb::backdrop { background: rgba(14, 31, 20, .94); }
+  .lb-in img { width: 100%; max-height: 78vh; object-fit: contain; background: var(--ink-2); }
+  .lb-bar { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-top: 16px; color: var(--white); }
+  .lb-bar strong { display: block; font: 800 1.4rem var(--head); }
+  .lb-bar span { color: rgba(255, 255, 255, .7); }
+  .lb-btns { display: flex; gap: 8px; flex: none; }
+</style>

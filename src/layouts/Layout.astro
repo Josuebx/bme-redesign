@@ -1,0 +1,93 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+const { title = 'Byggmester Evensen – Nytt liv i samme bolig', description = 'Tilbygg, påbygg, ombygging og oppussing av eksisterende boliger i Follo og sørøstre Oslo. Vi tegner, søker og bygger – siden 2005.', current = '' } = Astro.props;
+---
+<!doctype html>
+<html lang="nb">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#1ba423" />
+    <link rel="icon" href="/assets/logo/bme-merke.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <a class="skip" href="#innhold">Hopp til innhold</a>
+    <Header current={current} />
+    <main id="innhold">
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      // Felles: avsløring ved scroll, tall som teller opp, karikaturer på mobil, YouTube og sangen.
+      const root = document.documentElement;
+      requestAnimationFrame(() => document.body.classList.add('is-loaded'));
+
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+      document.querySelectorAll('.reveal, [data-in]').forEach((el) => io.observe(el));
+
+      // Tall som teller opp
+      const counter = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          const el = e.target, to = +el.dataset.count, t0 = performance.now(), dur = 1400;
+          const step = (t) => { const p = Math.min(1, (t - t0) / dur); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))).toLocaleString('nb-NO'); if (p < 1) requestAnimationFrame(step); };
+          requestAnimationFrame(step); counter.unobserve(el);
+        });
+      }, { threshold: 0.6 });
+      document.querySelectorAll('[data-count]').forEach((el) => counter.observe(el));
+
+      // Karikaturer: hover på desktop, trykk på mobil
+      document.querySelectorAll('.person').forEach((p) => {
+        if (!p.querySelector('.cari')) return;
+        p.querySelector('.person-photo').addEventListener('click', () => p.classList.toggle('flip'));
+      });
+
+      // YouTube: bildet ligger lokalt, videoen lastes først ved klikk
+      const framed = window.self !== window.top;
+      document.querySelectorAll('[data-yt]').forEach((card) => {
+        card.addEventListener('click', (e) => {
+          if (framed) return; // i forhåndsvisning åpnes YouTube i ny fane
+          e.preventDefault();
+          const media = card.querySelector('.yt-media');
+          if (media.querySelector('iframe')) return;
+          media.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${card.dataset.yt}?autoplay=1&rel=0" title="${card.dataset.title || 'Video'}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+        });
+      });
+
+      // Sangen «Vi er tømrere»
+      document.querySelectorAll('[data-song]').forEach((box) => {
+        const audio = box.querySelector('audio'), btn = box.querySelector('.song-play'), seek = box.querySelector('input'), cur = box.querySelector('[data-cur]'), dur = box.querySelector('[data-dur]');
+        const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+        btn.addEventListener('click', () => { if (audio.paused) audio.play().catch(() => {}); else audio.pause(); });
+        audio.addEventListener('play', () => { btn.setAttribute('aria-pressed', 'true'); box.classList.add('playing'); });
+        audio.addEventListener('pause', () => { btn.setAttribute('aria-pressed', 'false'); box.classList.remove('playing'); });
+        audio.addEventListener('loadedmetadata', () => (dur.textContent = fmt(audio.duration)));
+        audio.addEventListener('timeupdate', () => { cur.textContent = fmt(audio.currentTime); if (audio.duration) seek.value = (audio.currentTime / audio.duration) * 100; });
+        seek.addEventListener('input', () => { if (audio.duration) audio.currentTime = (seek.value / 100) * audio.duration; });
+      });
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  /* Myk overgang mellom sidene (native view transitions) */
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: .35s var(--ease) both vt-out; }
+  ::view-transition-new(root) { animation: .5s var(--ease) both vt-in; }
+  @keyframes vt-out { to { opacity: 0; transform: translateY(-12px); } }
+  @keyframes vt-in { from { opacity: 0; transform: translateY(16px); } }
+  .top { view-transition-name: header; }
+</style>

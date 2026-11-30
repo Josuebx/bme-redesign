@@ -1,0 +1,68 @@
+---
+import { nav, contact } from '../data/site.js';
+---
+<footer class="foot on-dark">
+  <div class="wrap">
+    <div class="foot-top">
+      <p class="foot-claim" aria-hidden="true">Nytt liv i<br /><span>samme bolig.</span></p>
+      <div class="foot-cta">
+        <p>Hva er mulig med ditt hus? Ring oss, så kommer vi på befaring.</p>
+        <a class="foot-phone" href={contact.phoneHref}>{contact.phone}</a>
+        <a class="btn" href="/#kontakt">Be om befaring <span class="arr">→</span></a>
+      </div>
+    </div>
+
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="/assets/logo/bme-merke.svg" alt="BME" width="90" height="77" />
+        <p><strong>Byggmester Evensen AS</strong><br />{contact.address}<br />Org.nr. {contact.org}</p>
+      </div>
+      <div>
+        <h3>Kontakt</h3>
+        <ul>
+          <li><a href={contact.phoneHref}>{contact.phone}</a></li>
+          <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Meny</h3>
+        <ul>
+          {nav.map((n) => <li>{n.href ? <a href={n.href}>{n.label}</a> : <span>{n.label}</span>}</li>)}
+        </ul>
+      </div>
+      <div>
+        <h3>Følg oss</h3>
+        <ul>
+          <li><a href={contact.facebook} rel="noopener" target="_blank">Facebook ↗</a></li>
+          <li><a href={contact.google} rel="noopener" target="_blank">Google ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="copy">© 2026 Byggmester Evensen AS <span>Follo og sørøstre Oslo · Siden 2005</span></p>
+  </div>
+</footer>
+
+<style>
+  .foot { background: var(--ink-2); padding-top: clamp(72px, 9vw, 130px); }
+  .foot-top { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 40px; align-items: end; padding-bottom: clamp(56px, 7vw, 96px); border-bottom: 1px solid rgba(252, 218, 141, .18); }
+  .foot-claim { font: 800 clamp(3rem, 1rem + 7vw, 7.6rem)/.88 var(--head); letter-spacing: -0.045em; color: var(--gold-lt); margin: 0; }
+  .foot-claim span { color: var(--gold); }
+  .foot-cta p { color: rgba(255, 255, 255, .72); max-width: 32ch; }
+  .foot-phone { display: block; font: 800 clamp(2rem, 1.4rem + 1.8vw, 2.8rem)/1 var(--head); color: var(--white); text-decoration: none; margin: 8px 0 24px; transition: color .3s; }
+  .foot-phone:hover { color: var(--gold); }
+  .foot-grid { display: grid; grid-template-columns: 1.4fr repeat(3, minmax(0, 1fr)); gap: 40px; padding-block: 56px; }
+  .foot-brand img { width: 72px; height: auto; margin-bottom: 18px; }
+  .foot-brand p { color: rgba(255, 255, 255, .72); font-size: .95rem; }
+  .foot-brand strong { color: var(--white); }
+  .foot h3 { font: 700 .95rem var(--body); letter-spacing: 0; color: var(--gold); margin-bottom: 16px; }
+  .foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: .97rem; }
+  .foot ul a, .foot ul span { color: rgba(255, 255, 255, .8); text-decoration: none; background: linear-gradient(var(--gold), var(--gold)) 0 100% / 0 2px no-repeat; transition: background-size .4s var(--ease), color .3s; }
+  .foot ul a:hover { color: var(--white); background-size: 100% 2px; }
+  .foot ul span { color: rgba(255, 255, 255, .5); }
+  .copy { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding-block: 24px 32px; margin: 0; border-top: 1px solid rgba(252, 218, 141, .18); font-size: .88rem; color: rgba(255, 255, 255, .55); }
+  @media (max-width: 860px) {
+    .foot-top { grid-template-columns: 1fr; }
+    .foot-grid { grid-template-columns: 1fr 1fr; }
+    .foot-brand { grid-column: 1 / -1; }
+  }
+</style>

@@ -1,0 +1,14 @@
+---
+const { p, large = false } = Astro.props;
+---
+<figure class:list={['person', { 'person-lg': large }]} data-group={p.group}>
+  <div class="person-photo">
+    <img class="real" src={p.img} alt={p.name} width="600" height="800" loading="lazy" decoding="async" />
+    {p.cari && <img class="cari" src={p.cari} alt={`${p.name} tegnet av Steve Rampton`} width="600" height="800" loading="lazy" decoding="async" />}
+  </div>
+  <figcaption>
+    <strong>{p.name}</strong>
+    <span>{p.role}</span>
+    {large && p.bio && <p class="person-bio">{p.bio}</p>}
+  </figcaption>
+</figure>

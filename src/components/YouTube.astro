@@ -1,0 +1,10 @@
+---
+const { id, title, text = '' } = Astro.props;
+---
+<a class="yt" href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noopener" data-yt={id} data-title={title} style="text-decoration:none;color:inherit;display:block">
+  <div class="yt-media"><img src={`/assets/yt-${id}.jpg`} alt={`Stillbilde fra videoen «${title}»`} width="1280" height="720" loading="lazy" decoding="async" /></div>
+  <div class="yt-bar">
+    <span class="yt-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg></span>
+    <div><strong>{title}</strong>{text && <span>{text}</span>}</div>
+  </div>
+</a>

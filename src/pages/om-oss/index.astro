@@ -1,0 +1,218 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Person from '../../components/Person.astro';
+import SongPlayer from '../../components/SongPlayer.astro';
+import YouTube from '../../components/YouTube.astro';
+import { owners, team, contact } from '../../data/site.js';
+
+const filters = [
+  { key: 'alle', label: 'Alle', n: team.length },
+  { key: 'leder', label: 'Prosjektledere' },
+  { key: 'bas', label: 'Tømrerbaser' },
+  { key: 'tomrer', label: 'Tømrere' },
+  { key: 'laerling', label: 'Lærlinger' },
+].map((f) => ({ ...f, n: f.n ?? team.filter((p) => p.group === f.key).length }));
+
+const timeline = [
+  { year: '2005', text: 'Byggmester Evensen starter opp. Dag Eivind og Morten er med fra første dag.' },
+  { year: '2009', text: 'Dag Eivind tar svennebrevet som tømrer.' },
+  { year: '2019', text: 'Morten tar mesterbrevet – vi er mesterbedrift.' },
+  { year: '2020', text: 'Carl Robert, biloppretter som ble tømrer, tar svennebrevet.' },
+  { year: '2023', text: 'Vi gir bort én ukes arbeid – for første gang.' },
+  { year: '2026', text: '20 fagfolk, godkjent lærebedrift – og vi gir bort en uke igjen.' },
+];
+---
+<Layout title="Om oss – Byggmester Evensen" description="Tømrere, lærlinger og prosjektledere som tar vare på solid håndverk. Møt menneskene bak Byggmester Evensen." current="Om oss">
+  <!-- ── Sidehode ─────────────────────────────────────────── -->
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Brødsmuler"><a href="/">Forside</a><span>/</span><span aria-current="page">Om oss</span></nav>
+      <div class="ph-grid">
+        <h1 class="display">
+          <span class="line-mask"><span>Menneskene</span></span>
+          <span class="line-mask"><span style="--d:.12s">bak<span class="accent">.</span></span></span>
+        </h1>
+        <p class="lead reveal" style="--d:.3s">Byggmester Evensen er først og fremst menneskene som jobber her – tømrere, lærlinger og prosjektledere som tar vare på solid håndverk. Mange av fagfolkene våre startet som lærlinger hos oss.</p>
+      </div>
+      <ul class="stats reveal" style="--d:.35s">
+        <li><strong>2005</strong><span>Startet opp</span></li>
+        <li><strong data-count="20">20</strong><span>Fagfolk i gjengen</span></li>
+        <li><strong data-count="3">3</strong><span>Eiere som selv bygger</span></li>
+        <li><strong data-count="7">7</strong><span>Lærlinger og voksenlærlinger</span></li>
+      </ul>
+      <div class="frame oh-frame reveal" style="--d:.2s">
+        <div class="frame-img"><img src="/assets/bilder/bindingsverk-drone.jpg" alt="To tømrere ligger i et nytt bindingsverk, sett ovenfra" width="1360" height="765" /></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Historien ────────────────────────────────────────── -->
+  <section class="section on-dark story">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="reveal"><p class="kicker">Historien</p><h2 class="h-xl">Over 20 år med eksisterende boliger</h2></div>
+        <p class="reveal" style="--d:.1s">Fra en liten oppstart i Ski til en gjeng på 20 fagfolk – med de samme folkene i førersetet.</p>
+      </div>
+      <ol class="tl">
+        {timeline.map((t, i) => (
+          <li class="reveal" style={`--d:${i * 0.08}s`}>
+            <span class="tl-year">{t.year}</span>
+            <p>{t.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ── Eierne ───────────────────────────────────────────── -->
+  <section class="section owners">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="reveal"><p class="kicker">Eierne</p><h2 class="h-xl">Eiere med verktøybelte</h2></div>
+        <p class="reveal" style="--d:.1s">Alle tre eierne er fagfolk som er med i prosjektene selv – fra tegnebordet til byggeplassen. Hold over bildet og se dem tegnet av Steve Rampton.</p>
+      </div>
+      <div class="owners-grid">
+        {owners.map((p, i) => <div class="reveal" style={`--d:${i * 0.1}s`}><Person p={p} large /></div>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Hele gjengen ─────────────────────────────────────── -->
+  <section class="section on-dark crew">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="reveal"><p class="kicker">Hele gjengen</p><h2 class="h-xl">Folka du møter på byggeplassen</h2></div>
+        <p class="reveal" style="--d:.1s">Hold over et bilde – eller trykk på mobil – og se gjengen tegnet av Steve Rampton.</p>
+      </div>
+      <div class="filters reveal" role="group" aria-label="Filtrer etter rolle" data-filters>
+        {filters.map((f, i) => (
+          <button class:list={['chip', { on: i === 0 }]} data-f={f.key} aria-pressed={i === 0 ? 'true' : 'false'}>{f.label} <span>{f.n}</span></button>
+        ))}
+      </div>
+      <div class="crew-grid" data-crew>
+        {team.map((p, i) => <div class="crew-item reveal" data-group={p.group} style={`--d:${(i % 6) * 0.05}s`}><Person p={p} /></div>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Lærling hos oss ──────────────────────────────────── -->
+  <section class="section apprentice">
+    <div class="wrap ap-grid">
+      <div class="reveal">
+        <p class="kicker">Lærling hos oss</p>
+        <h2 class="h-xl">Mange startet som lærling her</h2>
+        <p class="lead">Vi er godkjent lærebedrift. Som lærling hos oss jobber du side om side med erfarne tømrere på ekte oppdrag – fra riving og isolering til tak, kledning og innvendig finsnekring.</p>
+        <p>Vi tar imot både unge lærlinger og voksenlærlinger. Se filmen og bli kjent med hvordan hverdagen er hos oss.</p>
+        <a class="btn btn-green" href={`mailto:${contact.email}?subject=L%C3%A6rlingplass%20hos%20Byggmester%20Evensen`}>Spør om lærlingplass <span class="arr">→</span></a>
+        <p class="mail-txt">{contact.email}</p>
+      </div>
+      <div class="reveal" style="--d:.1s">
+        <YouTube id="mrS9du53Ca4" title="Lærling hos Byggmester Evensen" text="Bli kjent med hverdagen som lærling hos oss." />
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Jobb hos oss ─────────────────────────────────────── -->
+  <section class="job on-dark">
+    <div class="wrap job-grid">
+      <div class="job-img reveal"><div class="cut"><img src="/assets/bilder/limtre-baering.jpg" alt="To tømrere bærer limtrebjelker på byggeplassen" width="765" height="1020" loading="lazy" /></div></div>
+      <div class="reveal" style="--d:.1s">
+        <p class="kicker">Jobb hos oss</p>
+        <h2 class="h-xl">Vi søker flere tømrere</h2>
+        <p class="lead">Hos oss får du varierte oppdrag på eksisterende boliger, et godt arbeidsmiljø og kolleger som deler kunnskap – i fast ansettelse.</p>
+        <ul class="job-list"><li>Varierte oppdrag på eksisterende boliger</li><li>Godt arbeidsmiljø</li><li>Kolleger som deler kunnskap</li><li>Fast ansettelse</li></ul>
+        <a class="btn" href={`mailto:${contact.email}?subject=Jobb%20hos%20Byggmester%20Evensen`}>Send oss en e-post <span class="arr">→</span></a>
+        <p class="mail-txt">{contact.email}</p>
+      </div>
+    </div>
+  </section>
+
+  <SongPlayer />
+
+  <section class="cta-band">
+    <div class="wrap">
+      <h2>Vil du møte oss <span>hjemme hos deg?</span></h2>
+      <div class="actions">
+        <a class="phone" href={contact.phoneHref}>{contact.phone}</a>
+        <a class="btn" href="/#kontakt">Be om befaring <span class="arr">→</span></a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  // Filtrer gjengen etter rolle, med en myk overgang
+  const wrap = document.querySelector('[data-filters]');
+  const items = [...document.querySelectorAll('[data-crew] .crew-item')];
+  wrap.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-f]');
+    if (!b) return;
+    const f = b.dataset.f;
+    wrap.querySelectorAll('[data-f]').forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); });
+    const swap = () => items.forEach((it) => { it.hidden = !(f === 'alle' || it.dataset.group === f); it.classList.add('in'); });
+    if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(swap); else swap();
+  });
+  items.forEach((it, i) => (it.style.viewTransitionName = `crew-${i}`));
+</script>
+
+<style>
+  .ph-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 32px 64px; align-items: end; }
+  .ph-grid h1 { margin: 0; font-size: clamp(3rem, .6rem + 6.4vw, 7.2rem); }
+  .ph-grid .lead { margin: 0; }
+  .stats { list-style: none; margin: clamp(40px, 5vw, 64px) 0 clamp(32px, 4vw, 48px); padding: 26px 0 0; border-top: 2px solid var(--ink); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  .stats strong { display: block; font: 800 clamp(2.4rem, 1.6rem + 2.4vw, 3.8rem)/1 var(--head); letter-spacing: -0.035em; color: var(--green); }
+  .stats span { font-weight: 600; color: var(--muted); font-size: .95rem; }
+  .oh-frame .frame-img { aspect-ratio: 2.4 / 1; }
+  @media (max-width: 900px) { .ph-grid { grid-template-columns: 1fr; } .stats { grid-template-columns: 1fr 1fr; } .oh-frame .frame-img { aspect-ratio: 4 / 3; } }
+
+  /* Historien */
+  .story h2 { color: var(--white); }
+  .tl { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; border-top: 3px solid var(--gold); }
+  .tl li { position: relative; padding: 32px 20px 0 0; }
+  .tl li::before { content: ''; position: absolute; top: -10px; left: 0; width: 17px; height: 17px; background: var(--gold); clip-path: polygon(0 0, 100% 0, 100% 60%, 60% 100%, 0 100%); transition: transform .4s var(--ease); }
+  .tl li:hover::before { transform: scale(1.4); }
+  .tl-year { display: block; font: 800 clamp(1.8rem, 1.2rem + 1.6vw, 2.6rem)/1 var(--head); color: var(--gold-lt); margin-bottom: 12px; letter-spacing: -0.03em; }
+  .tl p { color: rgba(255, 255, 255, .75); font-size: .95rem; margin: 0; }
+  @media (max-width: 960px) {
+    .tl { grid-template-columns: 1fr; border-top: 0; border-left: 3px solid var(--gold); gap: 28px; }
+    .tl li { padding: 0 0 0 28px; }
+    .tl li::before { top: 8px; left: -10px; }
+  }
+
+  /* Eierne */
+  .owners-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); }
+  .owners-grid > div:nth-child(2) { margin-top: 56px; }
+  @media (max-width: 860px) { .owners-grid { grid-template-columns: 1fr; max-width: 440px; } .owners-grid > div:nth-child(2) { margin-top: 0; } }
+
+  /* Hele gjengen */
+  .crew h2 { color: var(--white); }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 40px; }
+  .chip { display: inline-flex; gap: 10px; align-items: center; padding: 12px 18px; min-height: 44px; background: transparent; color: var(--gold-lt); border: 2px solid rgba(252, 218, 141, .4); font-weight: 700; cursor: pointer; transition: all .3s; }
+  .chip span { font-size: .78rem; opacity: .7; }
+  .chip:hover { border-color: var(--gold-lt); }
+  .chip.on { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+  .crew-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 32px 18px; }
+  .crew-item[hidden] { display: none; }
+  @media (max-width: 1100px) { .crew-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .crew-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  /* Lærling */
+  .ap-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(40px, 6vw, 96px); align-items: center; }
+  .ap-grid .lead { margin-bottom: 18px; }
+  .ap-grid p:not(.lead):not(.kicker):not(.mail-txt) { color: var(--muted); margin-bottom: 28px; }
+  .mail-txt { font-size: .9rem; color: var(--muted); margin: 12px 0 0; }
+  @media (max-width: 860px) { .ap-grid { grid-template-columns: 1fr; } }
+
+  /* Jobb */
+  .job { padding-block: clamp(80px, 9vw, 130px); }
+  .job-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(40px, 6vw, 96px); align-items: center; }
+  .job h2 { color: var(--gold); }
+  .job-img .cut { aspect-ratio: 4 / 5; overflow: hidden; }
+  .job-img img { width: 100%; height: 100%; object-fit: cover; }
+  .job .lead { margin-bottom: 24px; }
+  .job-list { list-style: none; margin: 0 0 32px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; }
+  .job-list li { display: flex; gap: 10px; font-weight: 600; }
+  .job-list li::before { content: ''; flex: none; width: 12px; height: 12px; margin-top: 6px; background: var(--gold); clip-path: polygon(0 0, 100% 0, 100% 60%, 60% 100%, 0 100%); }
+  .job .mail-txt { color: rgba(255, 255, 255, .6); }
+  @media (max-width: 860px) { .job-grid { grid-template-columns: 1fr; } .job-img { max-width: 420px; } .job-list { grid-template-columns: 1fr; } }
+</style>
