@@ -335,12 +335,15 @@ const pad = (n) => String(n).padStart(2, '0');
   const curEl = document.querySelector('.proj-count [data-cur]');
   const cards = [...track.children];
   const desktop = () => innerWidth > 900 && !reduce;
+  // Menyen er alltid synlig, så den låste seksjonen starter under den
+  const hh = () => 64; // høyden på menyen når man har scrollet (desktop)
   let maxX = 0;
   const layout = () => {
     if (desktop()) {
       pin.classList.add('pinned');
       track.style.transform = '';
       maxX = Math.max(0, track.scrollWidth - track.parentElement.clientWidth);
+      pin.style.setProperty('--hh', `${hh()}px`);
       pin.style.height = `${maxX + innerHeight}px`;
     } else {
       pin.classList.remove('pinned');
@@ -353,7 +356,7 @@ const pad = (n) => String(n).padStart(2, '0');
   const onScroll = () => {
     if (desktop()) {
       const r = pin.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, -r.top / (pin.offsetHeight - innerHeight || 1)));
+      const p = Math.min(1, Math.max(0, (hh() - r.top) / (pin.offsetHeight - innerHeight || 1)));
       track.style.transform = `translate3d(${-p * maxX}px,0,0)`;
       bar.style.transform = `scaleX(${p})`;
       setCur(p);
@@ -373,7 +376,7 @@ const pad = (n) => String(n).padStart(2, '0');
     const cur = +curEl.textContent - 1, next = Math.max(0, Math.min(cards.length - 1, cur + dir));
     if (desktop()) {
       const top = pin.getBoundingClientRect().top + scrollY;
-      scrollTo({ top: top + (next / (cards.length - 1)) * (pin.offsetHeight - innerHeight), behavior: 'smooth' });
+      scrollTo({ top: top - hh() + (next / (cards.length - 1)) * (pin.offsetHeight - innerHeight), behavior: 'smooth' });
     } else {
       cards[next].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
     }
@@ -513,7 +516,7 @@ const pad = (n) => String(n).padStart(2, '0');
   .proj { padding-top: clamp(80px, 9vw, 120px); }
   .proj-pin { position: relative; }
   .proj-sticky { padding-bottom: 24px; }
-  .proj-pin.pinned .proj-sticky { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; padding-top: 40px; overflow: hidden; }
+  .proj-pin.pinned .proj-sticky { position: sticky; top: var(--hh, 64px); height: calc(100vh - var(--hh, 64px)); display: flex; flex-direction: column; justify-content: center; padding-top: 40px; overflow: hidden; }
   .proj-head { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px 64px; align-items: end; margin-bottom: clamp(28px, 3vw, 44px); }
   .proj-head h2 { margin: 0; color: var(--white); }
   .proj-meta p { color: rgba(255, 255, 255, .72); max-width: 44ch; }

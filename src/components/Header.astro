@@ -49,8 +49,7 @@ const { current = '' } = Astro.props;
 
 <style>
   .top { position: sticky; top: 0; z-index: 100; background: var(--green); padding-top: env(safe-area-inset-top, 0px);
-    transition: transform .45s var(--ease), box-shadow .3s; }
-  .top.is-hidden { transform: translateY(-100%); }
+    transition: box-shadow .3s; }
   .top.is-scrolled { box-shadow: 0 10px 30px -18px rgba(14, 31, 20, .6); }
   .top-in { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: var(--header-h); transition: height .35s var(--ease); }
   .top.is-scrolled .top-in { height: 64px; }
@@ -130,15 +129,10 @@ const { current = '' } = Astro.props;
     addEventListener('resize', () => place(active));
   }
 
-  // Skjul ved scroll ned, vis ved scroll opp
-  let last = scrollY;
-  addEventListener('scroll', () => {
-    const y = scrollY;
-    top.classList.toggle('is-scrolled', y > 20);
-    if (!mnav.classList.contains('open')) top.classList.toggle('is-hidden', y > 320 && y > last + 4);
-    if (y < last - 4) top.classList.remove('is-hidden');
-    last = y;
-  }, { passive: true });
+  // Menyen er alltid synlig; den blir bare litt lavere når du scroller
+  const onScroll = () => top.classList.toggle('is-scrolled', scrollY > 20);
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
   // Mobilmeny
   const setOpen = (open) => {
